@@ -1,13 +1,11 @@
 [alias]
 xtask = "run --quiet --package xtask --"
 
-# The processor the code is generated for: `znver5`, the Ryzen 9000 (Zen 5)
-# this build is made and played on. It lets the compiler use AVX-512 (zmm
-# registers, mask registers) in any loop it vectorises, so the program it
-# makes runs only on processors with AVX-512: on Intel Core 12th to 14th
-# generation and Core Ultra, or Ryzen 1000 to 5000, such a loop stops the
-# game with an illegal instruction (0xC000001D), at whatever moment it first
-# runs. A build meant for other PCs takes `x86-64-v3` (AVX2, FMA, BMI2): what
-# the title needs anyway (`run.rs` refuses a processor without AVX2).
+# The processor the code is generated for. giovix96: `x86-64-v3` (AVX2, FMA, BMI2), what
+# the title needs anyway (`run.rs` refuses a processor without AVX2), so the program built
+# from this repository runs on any such PC and on GitHub's runners.
+# A Ryzen 9000 (Zen 5) may build with `znver5` instead, which lets the compiler use AVX-512:
+# `Compila-Ryzen9000.cmd` does it (RUSTFLAGS wins over this file). Such a program runs only
+# on processors with AVX-512: elsewhere it stops with an illegal instruction (0xC000001D).
 [target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "target-cpu=znver5"]
+rustflags = ["-C", "target-cpu=x86-64-v3"]

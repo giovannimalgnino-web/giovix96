@@ -56,6 +56,7 @@ Dalla cartella del sorgente:
 | Script | Cosa fa |
 |---|---|
 | `Compila.cmd` | compila e installa `giovix96.exe` nella cartella del gioco (tiene il precedente come `giovix96-backup.exe`) |
+| `Compila-Ryzen9000.cmd` | come `Compila.cmd`, ma ottimizzato per Ryzen 9000 (AVX-512); con `diag` come `Compila-Diag.cmd` |
 | `Compila-Diag.cmd` | compila la versione diagnostica `giovix96-diag.exe`, con la ripartizione dettagliata dei tempi |
 | `Test-Guardie.cmd` | esegue i test delle guardie di memoria (`watch.rs`), compreso il test di stress multithread |
 
@@ -67,7 +68,7 @@ cargo build --locked --profile diag -p victory --features diagnostics      # tar
 cargo test --locked -p victory-gpu --lib watch                             # test delle guardie
 ```
 
-`.cargo/config.toml` compila per `znver5` (Ryzen 9000, AVX-512). Su altri processori metti `x86-64-v3`, altrimenti l'exe si ferma con un'istruzione non valida.
+Di default si compila per `x86-64-v3` (AVX2), che va bene per qualsiasi processore degli ultimi dieci anni, ed è quello che il gioco richiede comunque. `Compila-Ryzen9000.cmd` compila invece per `znver5`, con le istruzioni AVX-512. L'exe così ottenuto funziona **solo** su processori con AVX-512: altrove si chiude subito (`0xC000001D`).
 
 ## Giocare
 

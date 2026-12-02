@@ -14,10 +14,6 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  # .cargo/config.toml builds for znver5 (Ryzen 9000, AVX-512), the PC this fork is
-  # played on. GitHub's runners have no AVX-512: the build scripts stop with
-  # STATUS_ILLEGAL_INSTRUCTION (0xc000001d). RUSTFLAGS wins over the config here.
-  RUSTFLAGS: -C target-cpu=x86-64-v3
 
 jobs:
   check:
