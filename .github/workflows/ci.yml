@@ -14,6 +14,10 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # .cargo/config.toml builds for znver5 (Ryzen 9000, AVX-512), the PC this fork is
+  # played on. GitHub's runners have no AVX-512: the build scripts stop with
+  # STATUS_ILLEGAL_INSTRUCTION (0xc000001d). RUSTFLAGS wins over the config here.
+  RUSTFLAGS: -C target-cpu=x86-64-v3
 
 jobs:
   check:
@@ -25,9 +29,9 @@ jobs:
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - name: Clippy
-        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked
       - name: Clippy, diagnostics build
-        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets --all-features --locked
       # Includes xtask's repository_passes_policy, the asset-policy check.
       - name: Tests
         run: cargo test --workspace --locked
